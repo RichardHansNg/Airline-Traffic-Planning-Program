@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Airport Graph Simulator</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="sidebar__header">
+          <h1>Inspector</h1>
+        </div>
+
+        <div id="inspectorEmpty" class="empty-state">
+          <h2>No airport selected</h2>
+          <p>Click a green node on the canvas to inspect and edit its airport properties.</p>
+          <div class="hint">Use the ⊕ button to spawn a new vertex.</div>
+        </div>
+
+        <div id="inspector" class="inspector hidden"></div>
+      </aside>
+
+      <main class="workspace">
+        <div class="workspace__toolbar">
+          <div>
+            <h2>Airline Route Planning Program</h2>
+            <p>Richard Hans Ng - 5025231180</p>
+          </div>
+          <div class="workspace__toolbar-actions">
+            <div class="mode-switcher" role="tablist" aria-label="Interaction mode">
+              <button type="button" id="airportModeBtn" class="mode-button active" data-mode="Airport">Airport</button>
+              <button type="button" id="routeModeBtn" class="mode-button" data-mode="Flight Route">Flight Route</button>
+              <button type="button" id="flightPlanModeBtn" class="mode-button" data-mode="Flight Plan">Flight Plan</button>
+              <button type="button" id="aircraftModeBtn" class="mode-button" data-mode="Aircraft">Aircraft</button>
+              <button type="button" id="simulationModeBtn" class="mode-button" data-mode="Simulation">Simulation</button>
+            </div>
+            <div class="legend">
+              <span class="legend__dot"></span> Selected airport
+            </div>
+          </div>
+        </div>
+
+        <div id="canvas" class="canvas" aria-label="Graph canvas">
+          <div id="viewport" class="viewport">
+            <svg id="weatherLayer" class="weather-layer" aria-hidden="true"></svg>
+            <svg id="edgesLayer" class="edges-layer" aria-hidden="true"></svg>
+            <div id="nodesLayer" class="nodes-layer"></div>
+          </div>
+        </div>
+      </main>
+
+      <button id="addVertexBtn" class="fab" title="Add airport" aria-label="Add airport">
+        <span>⊕</span>
+      </button>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
